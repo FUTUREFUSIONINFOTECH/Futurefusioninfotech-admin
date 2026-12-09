@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, KeyRound, Lock, MailCheck, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { publicAssetPath } from '../types/domain';
 
 interface PortalLoginViewProps {
   portalType: 'admin' | 'client';
@@ -369,7 +370,7 @@ export const PortalLoginView: React.FC<PortalLoginViewProps> = ({
               ← Back to Company Website
             </button>
             <a
-              href="/demo-share.html"
+              href={publicAssetPath('demo-share.html')}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold text-slate-500 hover:text-slate-800 hover:underline"

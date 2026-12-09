@@ -18,6 +18,7 @@ import {
   computeProjectFinancials,
   formatINR,
   normalizeEmail,
+  portalAppUrl,
 } from '../../types/domain';
 
 interface AdminCrmTabProps {
@@ -316,8 +317,9 @@ export const AdminCrmTab: React.FC<AdminCrmTabProps> = ({
   }
 
   function copyClientPortalInvite(c: Customer) {
-    const portalUrl = `${window.location.origin}/?portal=client`;
-    const msg = `Future Fusion Info Tech — Client Portal Access\nPortal Link: ${portalUrl}\nClient ID: ${c.portalClientId || 'Active Account'}\nSign-In Email: ${c.email}\nInstructions: Open the Client Portal link and click "Sign in with Google" using ${c.email} to manage your projects, quotations, Razorpay payments, GST invoices, and feedback.`;
+    const portalUrl = portalAppUrl('client');
+    const loginIdentifier = c.portalUsername ? `${c.portalUsername} (or ${c.email})` : c.email;
+    const msg = `Future Fusion Info Tech — Client Portal Access\nPortal Link: ${portalUrl}\nClient ID: ${c.portalClientId || 'Active Account'}\nLogin Username / Email: ${loginIdentifier}\nInstructions: Open the Client Portal link and sign in with your Username/Email & Password or Google (${c.email}) to manage your projects, quotations, Razorpay payments, GST invoices, and feedback.`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(msg).catch(() => {});
     }
@@ -708,7 +710,7 @@ export const AdminCrmTab: React.FC<AdminCrmTabProps> = ({
                     <span className="text-xs font-bold text-slate-900">Client Portal Login Credentials</span>
                   </div>
                   <span className="text-xs font-semibold text-emerald-700">
-                    {activeTimelineCustomer.customerUid ? 'Verified & Linked' : 'Provisioned for Google Sign-In'}
+                    {activeTimelineCustomer.customerUid ? 'Verified & Linked' : 'Provisioned for Portal Sign-In'}
                   </span>
                 </div>
 
@@ -720,9 +722,11 @@ export const AdminCrmTab: React.FC<AdminCrmTabProps> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500">Authorized Login Email</div>
+                    <div className="text-slate-500">Login Username / Email</div>
                     <div className="font-mono-tabular font-bold text-slate-900 truncate">
-                      {activeTimelineCustomer.email}
+                      {activeTimelineCustomer.portalUsername
+                        ? `${activeTimelineCustomer.portalUsername} · ${activeTimelineCustomer.email}`
+                        : activeTimelineCustomer.email}
                     </div>
                   </div>
                 </div>
@@ -738,7 +742,7 @@ export const AdminCrmTab: React.FC<AdminCrmTabProps> = ({
                   </button>
                   <a
                     href={`https://wa.me/${activeTimelineCustomer.phone.replace(/\D/g, '')}?text=${encodeURIComponent(
-                      `Hello ${activeTimelineCustomer.contactName}, your Future Fusion Info Tech Client Portal login is ready! Open ${window.location.origin}/?portal=client and sign in with Google using ${activeTimelineCustomer.email} (Client ID: ${activeTimelineCustomer.portalClientId || 'Active'}).`
+                      `Hello ${activeTimelineCustomer.contactName}, your Future Fusion Info Tech Client Portal login is ready! Open ${portalAppUrl('client')} and sign in using ${activeTimelineCustomer.portalUsername || activeTimelineCustomer.email} (Client ID: ${activeTimelineCustomer.portalClientId || 'Active'}).`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -748,7 +752,7 @@ export const AdminCrmTab: React.FC<AdminCrmTabProps> = ({
                   </a>
                   <a
                     href={`mailto:${activeTimelineCustomer.email}?subject=${encodeURIComponent('Your Future Fusion Client Portal Login')}&body=${encodeURIComponent(
-                      `Hello ${activeTimelineCustomer.contactName},\n\nYour Client Portal login has been created.\nPortal URL: ${window.location.origin}/?portal=client\nSign-In Email: ${activeTimelineCustomer.email}\nClient ID: ${activeTimelineCustomer.portalClientId || 'Active'}\n\nClick "Sign in with Google" using ${activeTimelineCustomer.email} to view all your projects, quotations, Razorpay payments, invoices, and feedback.`
+                      `Hello ${activeTimelineCustomer.contactName},\n\nYour Client Portal login has been created.\nPortal URL: ${portalAppUrl('client')}\nLogin Username / Email: ${activeTimelineCustomer.portalUsername ? `${activeTimelineCustomer.portalUsername} (or ${activeTimelineCustomer.email})` : activeTimelineCustomer.email}\nClient ID: ${activeTimelineCustomer.portalClientId || 'Active'}\n\nSign in with your Username/Email & Password or Google (${activeTimelineCustomer.email}) to view all your projects, quotations, Razorpay payments, invoices, and feedback.`
                     )}`}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 text-xs font-semibold rounded-lg hover:bg-slate-100"
                   >

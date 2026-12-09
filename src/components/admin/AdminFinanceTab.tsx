@@ -16,6 +16,7 @@ import {
   clampStr,
   formatINR,
   normalizeEmail,
+  portalAppUrl,
 } from '../../types/domain';
 
 interface AdminFinanceTabProps {
@@ -138,7 +139,7 @@ export const AdminFinanceTab: React.FC<AdminFinanceTabProps> = ({
 
   async function handleGenerateAdvanceLink(q: Quotation) {
     const refNo = `PAY-FFIT-${Math.floor(1000 + Math.random() * 9000)}`;
-    const link = `${window.location.origin}/?portal=client&pay=${refNo}`;
+    const link = portalAppUrl('client', { pay: refNo });
     const id = await createRecord('payments', 'pay', {
       referenceNo: refNo,
       quotationId: q.id,
@@ -184,7 +185,7 @@ export const AdminFinanceTab: React.FC<AdminFinanceTabProps> = ({
       amount: Number(payForm.amount || 0),
       status: payForm.status,
       transactionId: payForm.status === 'Paid' ? `RZP_${Date.now()}` : '',
-      paymentLink: `${window.location.origin}/?portal=client&pay=${refNo}`,
+      paymentLink: portalAppUrl('client', { pay: refNo }),
       paidAt: payForm.status === 'Paid' ? new Date().toISOString().slice(0, 10) : '',
     });
     await logAudit(actorUid, actorEmail, actorRole, 'CREATE_PAYMENT', 'payments', id, `Logged ${payForm.paymentType} payment ${refNo}`);

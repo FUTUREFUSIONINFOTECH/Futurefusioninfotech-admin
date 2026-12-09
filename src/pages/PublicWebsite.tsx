@@ -1994,7 +1994,7 @@ export const PublicWebsite: React.FC<PublicWebsiteProps> = ({
               </li>
               <li>
                 <a
-                  href="/demo-share.html"
+                  href={MEDIA_ASSETS.demoShareHtml}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#7dd3fc] hover:underline"

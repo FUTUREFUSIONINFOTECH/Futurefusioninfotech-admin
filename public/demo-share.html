@@ -292,16 +292,26 @@
       var profilePdfBtn = document.getElementById('profilePdfBtn');
       var copyToast = document.getElementById('copyToast');
 
-      if (window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
-        baseInput.value = window.location.origin;
+      function detectCurrentBase() {
+        if (window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
+          var cleanHref = window.location.href.split('#')[0].split('?')[0];
+          cleanHref = cleanHref.replace(/\/(demo-share\.html|index\.html)?$/i, '');
+          return cleanHref.replace(/\/+$/, '');
+        }
+        return '';
+      }
+
+      var detectedBase = detectCurrentBase();
+      if (detectedBase) {
+        baseInput.value = detectedBase;
       } else {
         baseInput.value = DEV_URL;
       }
 
       function normalizeBase(raw) {
-        var trimmed = (raw || '').trim().replace(/\/+$/, '');
+        var trimmed = (raw || '').trim().replace(/\/(demo-share\.html|index\.html)?$/i, '').replace(/\/+$/, '');
         if (!/^https?:\/\//i.test(trimmed)) {
-          return DEV_URL;
+          return detectedBase || DEV_URL;
         }
         return trimmed;
       }
@@ -370,8 +380,9 @@
       baseInput.addEventListener('input', render);
 
       document.getElementById('useCurrentBtn').addEventListener('click', function () {
-        if (window.location.origin && /^https?:\/\//i.test(window.location.origin)) {
-          baseInput.value = window.location.origin;
+        var current = detectCurrentBase();
+        if (current) {
+          baseInput.value = current;
           render();
           showToast('Switched to current host URL.');
         } else {

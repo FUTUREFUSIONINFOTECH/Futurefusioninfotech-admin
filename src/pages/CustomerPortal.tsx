@@ -45,6 +45,8 @@ import {
   computeProjectFinancials,
   formatINR,
   normalizeEmail,
+  portalAppUrl,
+  publicAssetPath,
 } from '../types/domain';
 
 interface CustomerPortalProps {
@@ -335,7 +337,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({ onSwitchWorkspac
         amount,
         status: 'Paid' as const,
         transactionId: txnId,
-        paymentLink: `${window.location.origin}/?portal=client`,
+        paymentLink: portalAppUrl('client'),
         paidAt: today,
       };
       const id = await createRecord('payments', 'pay', payload);
@@ -381,7 +383,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({ onSwitchWorkspac
         amount: payingQuote.advanceAmount,
         status: 'Paid' as const,
         transactionId: txnId,
-        paymentLink: `${window.location.origin}/?portal=client`,
+        paymentLink: portalAppUrl('client'),
         paidAt: today,
       };
       const id = await createRecord('payments', 'pay', payload);
@@ -651,7 +653,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({ onSwitchWorkspac
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <header className="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <img src="/images/logo.webp" alt="Future Fusion Info Tech" className="h-9 object-contain" />
+          <img src={publicAssetPath('images/logo.webp')} alt="Future Fusion Info Tech" className="h-9 object-contain" />
           <div className="border-l border-slate-200 pl-3">
             <div className="text-sm font-bold text-slate-900">
               {primaryCustomer ? primaryCustomer.companyName : 'Client Workspace'}

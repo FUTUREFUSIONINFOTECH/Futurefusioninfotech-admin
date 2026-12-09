@@ -502,6 +502,30 @@ export function resolveLoginEmail(identifier: string): string {
   return `${safeUser}@portal.futurefusioninfotech.com`;
 }
 
+export function publicAssetPath(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, '');
+  const base = import.meta.env.BASE_URL || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${clean}`;
+}
+
+export function portalAppUrl(
+  portal?: 'admin' | 'client',
+  extraQuery?: Record<string, string>
+): string {
+  if (typeof window === 'undefined') return '';
+  const basePath = window.location.pathname.replace(/\/(index\.html|demo-share\.html)?$/i, '');
+  const normalizedDir = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  const url = new URL(`${window.location.origin}${normalizedDir}`);
+  if (portal) {
+    url.searchParams.set('portal', portal);
+  }
+  if (extraQuery) {
+    Object.entries(extraQuery).forEach(([k, v]) => url.searchParams.set(k, v));
+  }
+  return url.toString();
+}
+
 export function computeProjectFinancials(
   project: Project,
   payments: Payment[]

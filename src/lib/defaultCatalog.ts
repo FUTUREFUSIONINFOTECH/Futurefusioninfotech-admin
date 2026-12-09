@@ -8,15 +8,17 @@ import {
   PortfolioItem,
   ServiceItem,
   TestimonialItem,
+  publicAssetPath,
 } from '../types/domain';
 
 export const MEDIA_ASSETS = {
   heroStudio: heroArchImg,
   fintechShowcase: fintechImg,
   healthtechShowcase: healthtechImg,
-  logoUrl: '/images/logo.webp',
-  heroBgFallback: '/images/hero-bg.jpg',
-  companyProfilePdf: '/assets/aistudio/PROFILE_INFO_3b4c248f.pdf',
+  logoUrl: publicAssetPath('images/logo.webp'),
+  heroBgFallback: publicAssetPath('images/hero-bg.jpg'),
+  companyProfilePdf: publicAssetPath('assets/aistudio/PROFILE_INFO_3b4c248f.pdf'),
+  demoShareHtml: publicAssetPath('demo-share.html'),
 };
 
 export const DEFAULT_CMS_SETTINGS: Record<string, CmsSetting> = {
