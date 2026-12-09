@@ -1,0 +1,519 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Platform user account with role-based access control",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "sales_manager",
+            "sales_executive",
+            "project_manager",
+            "developer",
+            "accountant",
+            "hr",
+            "support",
+            "customer"
+          ]
+        },
+        "department": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "CmsSetting": {
+      "title": "CmsSetting",
+      "description": "Public website CMS content section",
+      "type": "object",
+      "properties": {
+        "sectionKey": { "type": "string", "enum": ["home", "about", "contact", "seo", "careers"] },
+        "headline": { "type": "string", "maxLength": 240 },
+        "subheadline": { "type": "string", "maxLength": 600 },
+        "mission": { "type": "string", "maxLength": 800 },
+        "vision": { "type": "string", "maxLength": 800 },
+        "email": { "type": "string", "maxLength": 180 },
+        "supportEmail": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionKey", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Technology and communication service offering",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["engineering", "growth", "specialized"] },
+        "categoryLabel": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "startingPrice": { "type": "number" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "categoryLabel", "summary", "active", "sortOrder", "updatedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Published portfolio case study",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "sector": { "type": "string", "maxLength": 100 },
+        "metricLabel": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "clientName", "sector", "metricLabel", "summary", "published", "updatedAt"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Client testimonial",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "quote": { "type": "string", "maxLength": 800 },
+        "outcome": { "type": "string", "maxLength": 200 },
+        "rating": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "role", "organization", "quote", "rating", "published", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Editorial blog article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "author": { "type": "string", "maxLength": 120 },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "summary", "content", "author", "published", "updatedAt"]
+    },
+    "JobPost": {
+      "title": "JobPost",
+      "description": "Career job opening",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "department": { "type": "string", "maxLength": 80 },
+        "employmentType": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 100 },
+        "experience": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Open", "Upcoming", "Closed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "department", "employmentType", "location", "description", "status", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Sales lead enquiry submitted from website or CRM",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "company": { "type": "string", "maxLength": 140 },
+        "service": { "type": "string", "maxLength": 140 },
+        "budget": { "type": "string", "maxLength": 80 },
+        "requirement": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "stage": {
+          "type": "string",
+          "enum": ["New Lead", "Contacted", "Meeting Scheduled", "Quotation Sent", "Negotiation", "Won", "Lost"]
+        },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "assignedUid": { "type": "string", "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "source": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "service", "requirement", "stage", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Client organization and GST profile",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "gstNumber": { "type": "string", "maxLength": 25 },
+        "address": { "type": "string", "maxLength": 300 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "portalClientId": { "type": "string", "maxLength": 40 },
+        "portalUsername": { "type": "string", "maxLength": 60 },
+        "portalEnabled": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Active", "Onboarding", "Inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "contactName", "email", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Client delivery project tracked across lifecycle stages",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Website Development", "Mobile App", "Software Development"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "projectValue": { "type": "number" },
+        "advanceAmount": { "type": "number" },
+        "balanceAmount": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 30 },
+        "deadline": { "type": "string", "maxLength": 30 },
+        "assignedTeam": { "type": "string", "maxLength": 300 },
+        "managerName": { "type": "string", "maxLength": 120 },
+        "managerUid": { "type": "string", "maxLength": 128 },
+        "progressPercent": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Testing", "Delivered", "Completed"] },
+        "milestonesSummary": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "customerId", "customerName", "projectValue", "advanceAmount", "balanceAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Customer price quotation with GST and advance split",
+      "type": "object",
+      "properties": {
+        "quotationNo": { "type": "string", "maxLength": 50 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "service": { "type": "string", "maxLength": 160 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "advancePercent": { "type": "number" },
+        "advanceAmount": { "type": "number" },
+        "validityDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["Draft", "Sent", "Approved", "Rejected"] },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quotationNo", "customerId", "customerName", "service", "subtotal", "gstRate", "gstAmount", "total", "advanceAmount", "validityDate", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Advance and balance payment transaction",
+      "type": "object",
+      "properties": {
+        "referenceNo": { "type": "string", "maxLength": 60 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "invoiceId": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "gateway": { "type": "string", "enum": ["Razorpay", "Cashfree", "PhonePe PG", "PayU"] },
+        "paymentType": { "type": "string", "enum": ["Advance", "Milestone", "Balance"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Failed", "Refunded"] },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "paymentLink": { "type": "string", "maxLength": 300 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNo", "customerId", "customerName", "gateway", "paymentType", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "GST invoice, proforma invoice, receipt voucher, or payment receipt",
+      "type": "object",
+      "properties": {
+        "invoiceNo": { "type": "string", "maxLength": 50 },
+        "invoiceType": { "type": "string", "enum": ["GST Invoice", "Proforma Invoice", "Receipt Voucher", "Payment Receipt"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerGst": { "type": "string", "maxLength": 30 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "quotationId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "cgst": { "type": "number" },
+        "sgst": { "type": "number" },
+        "igst": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Issued", "Paid", "Partially Paid", "Cancelled"] },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNo", "invoiceType", "customerId", "customerName", "subtotal", "total", "status", "createdAt", "updatedAt"]
+    },
+    "ProjectFeedback": {
+      "title": "ProjectFeedback",
+      "description": "Customer ratings and suggestions routed to project manager",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 180 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "projectManagerUid": { "type": "string", "maxLength": 128 },
+        "projectManagerName": { "type": "string", "maxLength": 120 },
+        "communicationRating": { "type": "number" },
+        "designRating": { "type": "number" },
+        "deliveryRating": { "type": "number" },
+        "supportRating": { "type": "number" },
+        "suggestionType": { "type": "string", "enum": ["Feature Request", "Change Request", "Bug Report", "Enhancement Request"] },
+        "message": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Open", "Reviewed", "Actioned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "projectTitle", "customerName", "customerUid", "communicationRating", "designRating", "deliveryRating", "supportRating", "suggestionType", "message", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support ticket",
+      "type": "object",
+      "properties": {
+        "ticketNo": { "type": "string", "maxLength": 40 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 180 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 160 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Resolved", "Closed"] },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketNo", "customerName", "customerUid", "subject", "priority", "description", "status", "createdAt", "updatedAt"]
+    },
+    "ProjectFile": {
+      "title": "ProjectFile",
+      "description": "File attachment metadata uploaded by client or team",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "projectTitle": { "type": "string", "maxLength": 180 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "uploadedBy": { "type": "string", "maxLength": 120 },
+        "uploaderRole": { "type": "string", "maxLength": 40 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "fileSizeLabel": { "type": "string", "maxLength": 40 },
+        "fileUrl": { "type": "string", "maxLength": 1000 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "customerUid", "uploadedBy", "fileName", "createdAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate job application",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 140 },
+        "candidateName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "experienceYears": { "type": "string", "maxLength": 40 },
+        "skills": { "type": "string", "maxLength": 300 },
+        "resumeFileName": { "type": "string", "maxLength": 200 },
+        "resumeSummary": { "type": "string", "maxLength": 2000 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "stage": { "type": "string", "enum": ["Applied", "Shortlisted", "Interview", "Selected", "Rejected"] },
+        "interviewDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobTitle", "candidateName", "email", "phone", "resumeFileName", "stage", "createdAt", "updatedAt"]
+    },
+    "PartnerRegistration": {
+      "title": "PartnerRegistration",
+      "description": "Business opportunity partner registration and commission tracking",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "partnerType": { "type": "string", "enum": ["Franchise", "Reseller", "Referral Partner", "Channel Partner"] },
+        "involvement": { "type": "string", "enum": ["Full-time", "Part-time", "Project-based"] },
+        "currentRole": { "type": "string", "maxLength": 120 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "technicalLevel": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Active", "Declined"] },
+        "enquiriesReferred": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionEarned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "partnerType", "involvement", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Role-targeted notification for project managers, sales, and clients",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "recipientEmail": { "type": "string", "maxLength": 180 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["feedback", "quotation", "payment", "invoice", "enquiry", "ticket", "career", "partner"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System audit log entry",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "actorRole": { "type": "string", "maxLength": 50 },
+        "action": { "type": "string", "maxLength": 100 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "entityType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Platform users and role assignments"
+    },
+    "/cmsSettings/{sectionId}": {
+      "schema": { "$ref": "#/entities/CmsSetting" },
+      "description": "Public website CMS content"
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Managed services catalog"
+    },
+    "/portfolio/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Published portfolio case studies"
+    },
+    "/testimonials/{itemId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Client testimonials"
+    },
+    "/blogs/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Company blog articles"
+    },
+    "/jobPosts/{jobId}": {
+      "schema": { "$ref": "#/entities/JobPost" },
+      "description": "Career job postings"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Inbound enquiries and sales pipeline"
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer profiles and GST details"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Active and completed client projects"
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Customer quotations with GST and advance calculation"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Advance and milestone payments"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "GST and Proforma invoices and receipts"
+    },
+    "/feedbacks/{feedbackId}": {
+      "schema": { "$ref": "#/entities/ProjectFeedback" },
+      "description": "Customer ratings and project suggestions"
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets"
+    },
+    "/projectFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/ProjectFile" },
+      "description": "Client and project file attachments"
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Candidate job applications"
+    },
+    "/partnerRegistrations/{partnerId}": {
+      "schema": { "$ref": "#/entities/PartnerRegistration" },
+      "description": "Business partner registrations and commissions"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Targeted notifications for PMs and users"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit logs of platform actions"
+    }
+  }
+}
